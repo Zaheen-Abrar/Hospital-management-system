@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* primary ramp */
+  --blue-50:#E8F4FF;  --blue-100:#CDE8FF; --blue-200:#9BD1FF;
+  --blue-300:#63B6FF; --blue-400:#2F9BFF; --blue-500:#0A84FF;
+  --blue-600:#0069D9; --blue-700:#0053AC; --blue-800:#00305F;
+
+  /* semantic */
+  --success:#12B76A;  --success-bg:#E7F8F0;
+  --danger:#F04438;   --danger-bg:#FEECEB;
+  --warning:#F59E0B;  --warning-bg:#FEF4E3;
+  --info:#7A5AF8;     --info-bg:#F0EDFE;
+
+  /* surfaces */
+  --bg:#F2F5F9;
+  --surface:#FFFFFF;
+  --surface-raised:#FFFFFF;
+  --surface-sunken:#E9EEF4;
+  --border:#E4E8EE;
+  --divider:#EEF1F5;
+
+  /* text */
+  --text-1:#101828;
+  --text-2:#5B6472;
+  --text-3:#98A1AE;
+  --text-disabled:#C3CAD3;
+
+  /* roles */
+  --primary:var(--blue-500);
+  --primary-hover:var(--blue-600);
+  --primary-fg:#FFFFFF;
+  --primary-tint:var(--blue-50);
+
+  /* chat */
+  --bubble-out:#0A84FF; --bubble-out-fg:#FFFFFF;
+  --bubble-in:#FFFFFF;  --bubble-in-fg:#101828;
+
+  /* chrome */
+  --nav-bg:#FFFFFF; --nav-active:#0A84FF; --nav-idle:#98A1AE;
+  --overlay:rgba(16,24,40,.45);
+  --skeleton:#E9EEF4;
+  --focus-ring:#2F9BFF;
 }
+
+[data-theme="dark"] {
+  --bg:#0E1116;
+  --surface:#181D25;
+  --surface-raised:#212832;
+  --surface-sunken:#0A0D11;
+  --border:#2A323C;
+  --divider:#232B36;
+
+  --text-1:#E8EBEF;
+  --text-2:#9AA4B1;
+  --text-3:#6B7484;
+  --text-disabled:#4A525F;
+
+  --primary:#3D9BFF;
+  --primary-hover:#63B6FF;
+  --primary-fg:#04121F;
+  --primary-tint:#12243A;
+
+  --success:#32D583; --success-bg:#0E2B1E;
+  --danger:#F97066;  --danger-bg:#361715;
+  --warning:#FDB022; --warning-bg:#33230A;
+  --info:#9B8AFB;    --info-bg:#1E1836;
+
+  --bubble-out:#1A6FD4; --bubble-out-fg:#FFFFFF;
+  --bubble-in:#232B36;  --bubble-in-fg:#E8EBEF;
+
+  --nav-bg:#181D25; --nav-active:#3D9BFF; --nav-idle:#6B7484;
+  --overlay:rgba(0,0,0,.6);
+  --skeleton:#232B36;
+  --focus-ring:#63B6FF;
+}
+
+/*
+  Tailwind v4 is mapped onto the DESIGN.md token system so utility classes
+  resolve through the CSS variables above — never a raw hex in a component.
+  Dark mode flips with [data-theme="dark"] on <html>, not prefers-color-scheme.
+*/
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text-1);
+
+  /* text tiers */
+  --color-t1: var(--text-1);
+  --color-t2: var(--text-2);
+  --color-t3: var(--text-3);
+  --color-t-disabled: var(--text-disabled);
+
+  /* surfaces */
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-divider: var(--divider);
+
+  /* roles */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-tint: var(--primary-tint);
+
+  /* semantic */
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  /* chrome */
+  --color-nav-bg: var(--nav-bg);
+  --color-nav-active: var(--nav-active);
+  --color-nav-idle: var(--nav-idle);
+  --color-skeleton: var(--skeleton);
+  --color-focus-ring: var(--focus-ring);
+  --color-overlay: var(--overlay);
+
+  /* spacing scale — 1 unit = 4px, aligned to --sp-1…8 */
+  --spacing: 4px;
+
+  /* radius */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-pill: var(--r-pill);
+
+  /* elevation */
+  --shadow-1: var(--shadow-1);
+  --shadow-2: var(--shadow-2);
+  --shadow-fab: var(--shadow-fab);
+
+  /* type scale */
+  --text-caption: var(--fs-caption);
+  --text-small: var(--fs-small);
+  --text-body: var(--fs-body);
+  --text-lead: var(--fs-lead);
+  --text-h3: var(--fs-h3);
+  --text-h2: var(--fs-h2);
+  --text-h1: var(--fs-h1);
+
+  /* weights — 400/500/600 only, never synthetic bold */
+  --font-weight-normal: var(--fw-normal);
+  --font-weight-medium: var(--fw-medium);
+  --font-weight-bold: var(--fw-bold);
+
+  /* line heights */
+  --leading-tight: var(--lh-tight);
+  --leading-body: var(--lh-body);
+
+  --font-sans: 'Hind Siliguri', 'Noto Sans Bengali', 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Token definitions that Tailwind utilities reference above */
+:root,
+[data-theme="dark"] {
+  --font-bn: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-en: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: var(--font-bn), var(--font-en);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --fs-caption:12px; --fs-small:13px; --fs-body:15px;
+  --fs-lead:17px;    --fs-h3:19px;    --fs-h2:22px;  --fs-h1:26px;
+
+  --lh-tight:1.35; --lh-body:1.7;
+  --fw-normal:400; --fw-medium:500; --fw-bold:600;
+
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+
+  --sp-1:4px;  --sp-2:8px;  --sp-3:12px; --sp-4:16px;
+  --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:64px;
+
+  --tap:48px;
+  --avatar-sm:36px; --avatar-md:48px; --avatar-lg:64px; --avatar-xl:96px;
+  --nav-h:60px; --header-h:56px;
+
+  --shadow-1:0 1px 2px rgba(16,24,40,.06);
+  --shadow-2:0 4px 12px rgba(16,24,40,.10);
+  --shadow-fab:0 4px 14px rgba(10,132,255,.35);
+
+  --dur-fast:120ms; --dur-base:200ms; --dur-slow:320ms;
+  --ease:cubic-bezier(.2,0,0,1);
+
+  --max-content:1200px;
+  --max-prose:680px;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
   }
-}
 
-body {
+  html {
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-  color:black;
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font);
+    line-height: var(--lh-body);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
 }
