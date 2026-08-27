@@ -1,66 +1,70 @@
 import React from "react";
 import Link from "next/link";
 
-
-
 export default function AboutPage() {
-  
   return (
-    <div className="bg-white min-h-screen">
-      {/* 1. Hero Section - Rendered on Server */}
-      <section className="relative bg-blue-900 text-white py-24 px-6">
-        <div className="container mx-auto text-center relative z-10">
-          <h1 className="text-5xl font-extrabold mb-4 tracking-tight">
-            About <span className="text-blue-400">Us</span>
+    <div className="min-h-screen bg-surface">
+      {/* 1. Hero Section */}
+      <section className="relative bg-primary px-6 py-24 text-center text-primary-fg">
+        <div className="mx-auto container relative z-10">
+          <h1 className="mb-4 text-h1 font-extrabold tracking-tight">
+            About <span className="opacity-80">us</span>
           </h1>
-          <nav className="flex justify-center gap-2 text-blue-200 font-medium">
-            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+          <nav className="flex justify-center gap-2 text-small font-medium text-primary-fg/70">
+            <Link href="/" className="transition-opacity hover:opacity-100">
+              Home
+            </Link>
             <span>/</span>
-            <span>About Us</span>
+            <span>About us</span>
           </nav>
         </div>
       </section>
 
       {/* History */}
-      <section className="py-20 px-6 container mx-auto">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+      <section className="container mx-auto px-6 py-20">
+        <div className="flex flex-col items-center gap-16 lg:flex-row">
           {/* Visual Side */}
-          <div className="lg:w-1/2 relative">
-            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-8 border-white">
-              <img 
-                src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&q=80&w=800" 
-                alt="Balaka Pharmacy History" 
-                className="w-full h-[450px] object-cover"
+          <div className="relative lg:w-1/2">
+            <div className="relative z-10 overflow-hidden rounded-lg border-8 border-surface bg-surface shadow-2">
+              <img
+                src="https://images.unsplash.com/photo-1586015555751-63bb77f4322a?auto=format&fit=crop&q=80&w=800"
+                alt="Balaka Pharmacy history"
+                className="h-[450px] w-full object-cover"
               />
             </div>
             {/* Experience Badge */}
-            <div className="absolute -bottom-6 -right-6 bg-blue-700 text-white p-8 rounded-2xl shadow-xl z-20">
-              <p className="text-4xl font-bold">50+</p>
-              <p className="text-sm uppercase tracking-widest font-semibold">Years of Care</p>
+            <div className="absolute -bottom-6 -right-6 z-20 rounded-lg bg-primary p-8 text-center text-primary-fg shadow-2">
+              <p className="text-h1 font-bold">50+</p>
+              <p className="text-caption font-semibold uppercase tracking-widest">
+                Years of care
+              </p>
             </div>
           </div>
 
           {/* Content Side */}
-          <div className="lg:w-1/2 space-y-6">
-            <div className="inline-block px-4 py-1 bg-blue-50 text-blue-700 rounded-full font-bold text-sm uppercase tracking-wider">
-              Our Legacy
+          <div className="space-y-6 lg:w-1/2">
+            <div className="inline-block rounded-pill bg-primary-tint px-4 py-1 text-small font-bold text-primary">
+              Our legacy
             </div>
-            <h2 className="text-4xl font-bold text-slate-900 leading-tight">
-              A Tradition of <span className="text-blue-700">Trust Since 1974</span>
+            <h2 className="text-h1 font-bold leading-tight text-t1">
+              A tradition of <span className="text-primary">trust since 1974</span>
             </h2>
-            <p className="text-slate-600 leading-relaxed text-lg">
-              Balaka Pharmacy was established with a singular vision: to bridge the gap between quality healthcare and the community. For over five decades, we have remained committed to providing accessible healthcare solutions to those in need.
+            <p className="text-lead leading-body text-t2">
+              Balaka Pharmacy was established with a singular vision: to bridge the gap
+              between quality healthcare and the community. For over five decades, we have
+              remained committed to providing accessible healthcare solutions to those in
+              need.
             </p>
-            
-            <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {[
-                "Community Support Focus",
-                "Authentic Medicine Guaranteed",
-                "24/7 Healthcare Solutions",
-                "Reliable Pharmacy Experts"
-              ].map((item, index) => (
-                <li key={index} className="flex items-center gap-3 text-slate-700 font-medium">
-                  <span className="w-6 h-6 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs">
+                "Community support focus",
+                "Authentic medicine guaranteed",
+                "24/7 healthcare solutions",
+                "Reliable pharmacy experts",
+              ].map((item) => (
+                <li key={item} className="flex items-center gap-3 font-medium text-t2">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-tint text-primary">
                     ✓
                   </span>
                   {item}
@@ -71,48 +75,47 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-blue-900 py-16">
+      <section className="bg-primary py-16">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-white">
-            <div className="group">
-              <p className="text-4xl font-bold mb-2 group-hover:scale-110 transition-transform">1974</p>
-              <p className="text-blue-300 text-sm font-medium uppercase">Year Established</p>
+          <div className="grid grid-cols-2 gap-8 text-center text-primary-fg md:grid-cols-4">
+            <div>
+              <p className="mb-2 text-h1 font-bold">1974</p>
+              <p className="text-small font-medium text-primary-fg/70">Year established</p>
             </div>
             <div>
-              <p className="text-4xl font-bold mb-2">500k+</p>
-              <p className="text-blue-300 text-sm font-medium uppercase">Medicines Delivered</p>
+              <p className="mb-2 text-h1 font-bold">500k+</p>
+              <p className="text-small font-medium text-primary-fg/70">Medicines delivered</p>
             </div>
             <div>
-              <p className="text-4xl font-bold mb-2">10k+</p>
-              <p className="text-blue-300 text-sm font-medium uppercase">Community Members</p>
+              <p className="mb-2 text-h1 font-bold">10k+</p>
+              <p className="text-small font-medium text-primary-fg/70">Community members</p>
             </div>
             <div>
-              <p className="text-4xl font-bold mb-2">24/7</p>
-              <p className="text-blue-300 text-sm font-medium uppercase">Service Availability</p>
+              <p className="mb-2 text-h1 font-bold">24/7</p>
+              <p className="text-small font-medium text-primary-fg/70">Service availability</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/*  Goal */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-12">
-           <div className="lg:w-1/2">
-              <h3 className="text-2xl font-bold text-blue-900 mb-4 uppercase tracking-wide">Our Main Goal</h3>
-              <p className="text-slate-600 leading-relaxed mb-6">
-                Our primary objective is to satisfy the healthcare needs of local and global clients by ensuring that every person has access to life-saving medications. We don't just sell medicine; we offer a helping hand to the community.
-              </p>
-              <div className="p-6 bg-white rounded-xl shadow-sm border-l-4 border-blue-700 italic text-slate-500">
-                "Healthcare is a right, not a privilege. Since 1974, Balaka Pharmacy has been making that right a reality."
-              </div>
-           </div>
-           <div className="lg:w-1/2">
-              <img 
-                src="/images/balakalogo.png" 
-                className="rounded-2xl shadow-xl" 
-                alt="Community Healthcare"
-              />
-           </div>
+      {/* Goal */}
+      <section className="bg-page py-24">
+        <div className="container mx-auto flex flex-col items-center gap-12 px-6 lg:flex-row">
+          <div className="lg:w-1/2">
+            <h3 className="mb-4 text-h2 font-bold text-t1">Our main goal</h3>
+            <p className="mb-6 leading-body text-t2">
+              Our primary objective is to satisfy the healthcare needs of local and global
+              clients by ensuring that every person has access to life-saving medications.
+              We don&#8217;t just sell medicine; we offer a helping hand to the community.
+            </p>
+            <div className="rounded-md border-l-4 border-primary bg-surface p-6 italic text-t2 shadow-1">
+              &#8220;Healthcare is a right, not a privilege. Since 1974, Balaka Pharmacy has
+              been making that right a reality.&#8221;
+            </div>
+          </div>
+          <div className="lg:w-1/2">
+            <img src="/images/balakalogo.png" className="rounded-lg shadow-1" alt="Community healthcare" />
+          </div>
         </div>
       </section>
     </div>

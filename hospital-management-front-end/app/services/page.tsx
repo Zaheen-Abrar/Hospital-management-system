@@ -1,21 +1,19 @@
-
 import React from "react";
 import Link from "next/link";
-import axios from "axios"; 
-import InteractiveShuffler from "./InteractiveShuffler"; 
+import { Icon } from "../../components/ui/Icon";
 
+import InteractiveShuffler from "./InteractiveShuffler";
 
 async function getCatalogData(searchQuery: string) {
   const cleanQuery = searchQuery.trim().toLowerCase();
-  
-  
-  let liveAppointments = [
+
+  const liveAppointments = [
     { id: 201, doctorName: "Dr. Lutful Karim", appointmentDate: "2026-05-20", department: "Cardiology" },
     { id: 202, doctorName: "Dr. Shamima Parveen", appointmentDate: "2026-05-22", department: "Pediatrics" },
-    { id: 203, doctorName: "Dr. Zaheen Abrar", appointmentDate: "2026-05-25", department: "Neurology" }
+    { id: 203, doctorName: "Dr. Zaheen Abrar", appointmentDate: "2026-05-25", department: "Neurology" },
   ];
 
-  let liveProducts = [
+  const liveProducts = [
     { id: 101, name: "Premium Digital Blood Pressure Monitor", category: "Devices", price: "2,500 BDT", stock: "In Stock" },
     { id: 102, name: "Organic Multivitamin Capsules (60s)", category: "Supplements", price: "1,200 BDT", stock: "Low Stock" },
     { id: 103, name: "First-Aid Emergency Survival Kit", category: "Medical Supplies", price: "850 BDT", stock: "In Stock" },
@@ -26,45 +24,32 @@ async function getCatalogData(searchQuery: string) {
     { id: 2, name: "Dr. Shamima Parveen", specialty: "Pediatrician", room: "Block C-104", available: "4 PM - 8 PM" },
     { id: 3, name: "Dr. Zaheen Abrar", specialty: "Neurologist", room: "Block B-410", available: "11 AM - 4 PM" },
   ];
-/*
-  try {
- 
-   
-    
-    const apptRes = await axios.get(`http://localhost:3000/patient/appointment`, {
-      params: { search: cleanQuery },
-      headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
-    });
-    if (apptRes.status === 200) liveAppointments = apptRes.data;
-    
-    const prodRes = await axios.get(`http://localhost:3000/products`, {
-      params: { search: cleanQuery },
-      headers: { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' }
-    });
-    if (prodRes.status === 200) liveProducts = prodRes.data;
-    
-  } catch (err) {
-    console.error("Backend connection offline, running fallback filtering:", err);
-    
-  }
-*/
-  // Filter lists based on matches
-  const filteredDoctors = mockDoctors.filter(doc => 
-    !cleanQuery || doc.name.toLowerCase().includes(cleanQuery) || doc.specialty.toLowerCase().includes(cleanQuery)
+
+  const filteredDoctors = mockDoctors.filter(
+    (doc) =>
+      !cleanQuery ||
+      doc.name.toLowerCase().includes(cleanQuery) ||
+      doc.specialty.toLowerCase().includes(cleanQuery),
   );
 
-  const filteredProducts = liveProducts.filter(prod => 
-    !cleanQuery || prod.name.toLowerCase().includes(cleanQuery) || prod.category.toLowerCase().includes(cleanQuery)
+  const filteredProducts = liveProducts.filter(
+    (prod) =>
+      !cleanQuery ||
+      prod.name.toLowerCase().includes(cleanQuery) ||
+      prod.category.toLowerCase().includes(cleanQuery),
   );
 
-  const filteredAppointments = liveAppointments.filter(appt => 
-    !cleanQuery || appt.doctorName.toLowerCase().includes(cleanQuery) || appt.department.toLowerCase().includes(cleanQuery)
+  const filteredAppointments = liveAppointments.filter(
+    (appt) =>
+      !cleanQuery ||
+      appt.doctorName.toLowerCase().includes(cleanQuery) ||
+      appt.department.toLowerCase().includes(cleanQuery),
   );
 
-  return { 
-    doctors: filteredDoctors, 
-    products: filteredProducts, 
-    appointments: filteredAppointments 
+  return {
+    doctors: filteredDoctors,
+    products: filteredProducts,
+    appointments: filteredAppointments,
   };
 }
 
@@ -76,119 +61,149 @@ export default async function ServicesPage({
 }) {
   const resolvedParams = await searchParams;
   const currentSearch = resolvedParams.query || "";
-  
+
   const { doctors, products, appointments } = await getCatalogData(currentSearch);
   const totalResultsCount = doctors.length + products.length + appointments.length;
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-800">
-      
+    <div className="min-h-screen bg-page text-t1">
       {/* HEADER NAV BANNER */}
-      <header className="bg-blue-950 text-white py-6 px-12 flex justify-between items-center shadow-md">
+      <header className="flex items-center justify-between border-b border-border bg-surface px-4 py-5 md:px-8">
         <div>
-          <h1 className="text-2xl font-black tracking-tight">BALAKA<span className="text-blue-400">CARE</span></h1>
-          <p className="text-xs text-blue-300 font-bold tracking-widest uppercase">Public Catalog Ecosystem</p>
+          <h1 className="text-lead font-bold text-t1">
+            Balaka<span className="text-primary">CARE</span>
+          </h1>
+          <p className="mt-0.5 text-caption font-medium text-t3">Public catalog ecosystem</p>
         </div>
-        <Link href="/dashboard" className="px-5 py-2.5 bg-blue-700 hover:bg-blue-600 rounded-xl font-bold text-sm transition-all shadow-md">
-          Go To Patient Portal →
+        <Link
+          href="/dashboard"
+          className="inline-flex h-10 items-center justify-center rounded-sm bg-primary px-4 text-small font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+        >
+          Go to patient portal
         </Link>
       </header>
 
-      <main className="max-w-7xl mx-auto p-8 space-y-12">
-        
+      <main className="mx-auto max-w-[1200px] space-y-8 p-4 md:p-8">
         {/* Carousel Visuals */}
-        <section className="bg-gradient-to-r from-blue-900 to-indigo-950 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden">
+        <section className="relative overflow-hidden rounded-lg bg-primary p-6 text-primary-fg shadow-2 md:p-8">
           <InteractiveShuffler />
         </section>
 
         {/* SEARCH FILTER BOX */}
-        <section className="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
-          <h3 className="text-lg font-bold text-slate-800 mb-3">Search System Registry</h3>
-          <form method="GET" action="/services" className="flex gap-4">
-            <input 
-              type="text" 
+        <section className="rounded-lg border border-border bg-surface p-5">
+          <h3 className="mb-3 text-h3 font-bold text-t1">Search system registry</h3>
+          <form method="GET" action="/services" className="flex gap-3">
+            <input
+              type="text"
               name="query"
               defaultValue={currentSearch}
-              placeholder="Type Doctor name, product keyword, or appointment slots..." 
-              className="flex-1 p-4 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 font-medium text-slate-700"
+              placeholder="Type a doctor name, product keyword, or appointment slot..."
+              className="h-12 flex-1 rounded-sm border border-border bg-surface px-3 text-body text-t1 outline-none transition-colors placeholder:text-t3 focus:border-primary"
             />
-            <button type="submit" className="px-8 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl transition-all shadow-md">
-              Search Catalog
+            <button
+              type="submit"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-sm bg-primary px-6 font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+            >
+              <Icon name="search" size={16} />
+              Search
             </button>
           </form>
         </section>
 
         {/* SEARCH RESULT ALERT BLOCK */}
         {currentSearch && totalResultsCount === 0 && (
-          <div className="p-8 bg-amber-50 border-2 border-amber-200 rounded-2xl text-center shadow-sm">
-            <span className="text-4xl">⚠️</span>
-            <h2 className="text-xl font-black text-amber-900 mt-2">Search Result Alert</h2>
-            <p className="text-amber-700 font-bold mt-1 text-md">The entered service isn't available now.</p>
+          <div className="flex items-center gap-3 rounded-md border border-warning-bg bg-warning-bg px-4 py-4 text-small font-medium text-warning">
+            <Icon name="alert" size={18} className="shrink-0" />
+            <span>The service you searched for isn&#8217;t available right now.</span>
           </div>
         )}
 
         {/* DATA DISPLAY LAYOUT */}
         {totalResultsCount > 0 && (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* DOCTORS SCHEDULING BLOCK */}
-            <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col">
-              <h2 className="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">🩺 Doctors Directory</h2>
-              <div className="space-y-4 flex-1">
+            <div className="flex flex-col rounded-lg border border-border bg-surface p-5">
+              <h2 className="mb-4 flex items-center gap-2 text-h3 font-bold text-t1">
+                <Icon name="stethoscope" size={20} className="text-primary" />
+                Doctors directory
+              </h2>
+              <div className="flex-1 space-y-3">
                 {doctors.map((doc) => (
-                  <div key={doc.id} className="p-4 bg-blue-50/40 rounded-xl border border-blue-50">
-                    <h4 className="font-bold text-slate-900">{doc.name}</h4>
-                    <p className="text-xs text-blue-600 font-bold uppercase tracking-wider">{doc.specialty}</p>
-                    <p className="text-xs font-semibold text-slate-400 mt-2">Room: {doc.room} | Hours: {doc.available}</p>
+                  <div key={doc.id} className="rounded-md bg-primary-tint/40 p-4">
+                    <h4 className="font-bold text-t1">{doc.name}</h4>
+                    <p className="text-caption font-semibold text-primary">{doc.specialty}</p>
+                    <p className="mt-2 text-caption font-medium text-t3">
+                      Room: {doc.room} | Hours: {doc.available}
+                    </p>
                   </div>
                 ))}
                 {doctors.length === 0 && (
-                  <p className="text-slate-400 text-xs italic py-4 text-center">No matching physicians found.</p>
+                  <p className="py-4 text-center text-small italic text-t3">
+                    No matching physicians found.
+                  </p>
                 )}
               </div>
             </div>
 
             {/* LIVE PRODUCTS INVENTORY BLOCK */}
-            <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col">
-              <h2 className="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">📦 Clinical Products</h2>
-              <div className="space-y-4 flex-1">
+            <div className="flex flex-col rounded-lg border border-border bg-surface p-5">
+              <h2 className="mb-4 flex items-center gap-2 text-h3 font-bold text-t1">
+                <Icon name="box" size={20} className="text-primary" />
+                Clinical products
+              </h2>
+              <div className="flex-1 space-y-3">
                 {products.map((prod) => (
-                  <div key={prod.id} className="p-4 bg-slate-50 rounded-xl border border-slate-100 flex justify-between items-center">
-                    <div>
-                      <h4 className="font-bold text-sm text-slate-900">{prod.name}</h4>
-                      <span className="text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded font-bold uppercase mt-1 inline-block">{prod.category}</span>
+                  <div
+                    key={prod.id}
+                    className="flex items-center justify-between gap-3 rounded-md bg-surface-sunken p-4"
+                  >
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-small text-t1">{prod.name}</h4>
+                      <span className="mt-1 inline-block rounded-pill bg-surface border border-border px-2 py-0.5 text-caption font-bold text-t3">
+                        {prod.category}
+                      </span>
                     </div>
-                    <p className="font-black text-sm text-slate-800 tracking-tight whitespace-nowrap">{prod.price}</p>
+                    <p className="whitespace-nowrap text-small font-bold text-t1">{prod.price}</p>
                   </div>
                 ))}
                 {products.length === 0 && (
-                  <p className="text-slate-400 text-xs italic py-4 text-center">No matching inventory items found.</p>
+                  <p className="py-4 text-center text-small italic text-t3">
+                    No matching inventory items found.
+                  </p>
                 )}
               </div>
             </div>
 
             {/* LIVE APPOINTMENTS DIALOG BLOCK */}
-            <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-100 flex flex-col">
-              <h2 className="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">📅 Registered Sessions</h2>
-              <div className="space-y-4 flex-1">
+            <div className="flex flex-col rounded-lg border border-border bg-surface p-5">
+              <h2 className="mb-4 flex items-center gap-2 text-h3 font-bold text-t1">
+                <Icon name="calendar" size={20} className="text-primary" />
+                Registered sessions
+              </h2>
+              <div className="flex-1 space-y-3">
                 {appointments.map((appt) => (
-                  <div key={appt.id} className="p-4 bg-emerald-50/30 rounded-xl border border-emerald-100 flex justify-between items-center">
+                  <div
+                    key={appt.id}
+                    className="flex items-center justify-between gap-3 rounded-md bg-success-bg p-4"
+                  >
                     <div>
-                      <h4 className="font-bold text-sm text-slate-900">{appt.doctorName}</h4>
-                      <p className="text-xs text-emerald-700 font-medium">{appt.department} Unit</p>
+                      <h4 className="font-bold text-small text-t1">{appt.doctorName}</h4>
+                      <p className="text-caption font-medium text-t2">{appt.department} unit</p>
                     </div>
-                    <span className="text-[10px] bg-white border border-emerald-200 text-emerald-800 px-2 py-1 rounded font-mono font-bold whitespace-nowrap">{appt.appointmentDate}</span>
+                    <span className="whitespace-nowrap rounded-pill border border-border bg-surface px-2 py-1 text-caption font-bold text-t1">
+                      {appt.appointmentDate}
+                    </span>
                   </div>
                 ))}
                 {appointments.length === 0 && (
-                  <p className="text-slate-400 text-xs italic py-4 text-center">No active schedule sessions found.</p>
+                  <p className="py-4 text-center text-small italic text-t3">
+                    No active schedule sessions found.
+                  </p>
                 )}
               </div>
             </div>
-
           </div>
         )}
-
       </main>
     </div>
   );
